@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+    Copyright 2023 Google LLC
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        https://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+
+  <Scene backgroundColor="#ff000000">
+    <!-- Time: Moved Higher, 10% bigger (40) -->
+    <PartText x="0" y="30" width="450" height="60">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="40" color="#ffffffff">
+          <Template>%02d:%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/><Parameter expression="[SECOND]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Date: Just below time -->
+    <PartText x="0" y="90" width="450" height="45">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="32" color="#ffffffff">
+          <Template>%s, %s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[YEAR_S]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Main Value: Centered vertically (Y=150, Height=150) and horizontally -->
+    <PartText x="0" y="150" width="450" height="150">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="128" color="#ffffffff">
+          <Template>%.1f →<Parameter expression="5.5"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Battery: Right at the bottom of the screen -->
+    <PartText x="0" y="300" width="450" height="45">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="32" color="#ffffffff">
+          <Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+  </Scene>
+</WatchFace>
